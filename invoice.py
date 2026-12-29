@@ -8,5 +8,7 @@ def total(subtotal: float, discount: float = 0.0, tax: float = 0.18) -> float:
     """
     if subtotal < 0:
         raise ValueError("subtotal cannot be negative")
-    with_tax = subtotal * (1 + tax)
-    return round(with_tax - subtotal * discount, 2)
+    if not 0 <= discount <= 1:
+        raise ValueError("discount must be between 0 and 1")
+    discounted = subtotal * (1 - discount)
+    return round(discounted * (1 + tax), 2)
